@@ -204,9 +204,9 @@ main{position:relative}
 
 <style>
 .foot{max-width:1240px;margin:0 auto;padding:60px max(4vw,16px) 120px}
-.foot h3{font-size:clamp(48px,12vw,130px);font-weight:700;letter-spacing:-.055em;line-height:.92;margin:0}
+.foot h3{font-size:clamp(48px,12vw,130px);font-weight:700;letter-spacing:-.055em;line-height:.92;margin:0;text-align:center}
 .foot h3 span{color:var(--red)}
-.foot .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:22px;color:var(--ink3)}
+.foot .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:22px;color:var(--ink3)}
 </style>
   <footer class="foot">
     <h3>Joyeux<br>Noël<span>.</span></h3>
@@ -546,12 +546,12 @@ addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{c
  if(d>6&&y>160)nav.classList.add('hide');else if(d<-6||y<80)nav.classList.remove('hide');ly=y;tk=false})},{passive:true});
 
 const mq=document.querySelector('.marq>div');let mx=0,sk=0,last=performance.now(),half=0;
-if(FINE&&!RM)document.body.classList.add('jsmq');
+if(!RM)document.body.classList.add('jsmq');
 const mqSize=()=>{half=mq?mq.scrollWidth/2:0};addEventListener('resize',mqSize);setTimeout(mqSize,500);if(document.fonts)document.fonts.ready.then(mqSize);
 function loop(t){requestAnimationFrame(loop);const dt=Math.min(48,t-last);last=t;vel*=.88;
- if(!FINE||RM||document.hidden||document.body.classList.contains('isB'))return;
+ if(RM||document.hidden||document.body.classList.contains('isB'))return;
  if(mq){if(!half)mqSize();const boost=Math.min(1.4,Math.abs(vel)*.012);mx-=(.05+boost)*dt;if(half&&-mx>=half)mx+=half;
-  sk=lerp(sk,Math.max(-10,Math.min(10,vel*.25)),.12);mq.style.transform='translate3d('+mx.toFixed(2)+'px,0,0) skewX('+(-sk).toFixed(2)+'deg)'}
+  sk=FINE?lerp(sk,Math.max(-10,Math.min(10,vel*.25)),.12):0;mq.style.transform='translate3d('+mx.toFixed(2)+'px,0,0) skewX('+(-sk).toFixed(2)+'deg)'}
  }requestAnimationFrame(loop);
 
 function thumb(box){if(!box)return;let th=box.querySelector('.th');if(!th){th=document.createElement('span');th.className='th';box.prepend(th);th.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>th.style.transition=''))}
