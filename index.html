@@ -407,6 +407,14 @@ body.cout .cur,body.cout .curR{opacity:0}
 </style>
 <style>
 #snowc{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#snowd{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;contain:strict}
+#snowd i{position:absolute;top:-30px;display:block;animation:sfall linear infinite;will-change:transform}
+#snowd b{display:block;animation:ssway ease-in-out infinite alternate}
+#snowd img{display:block;animation:sspin linear infinite}
+@keyframes sfall{to{transform:translate3d(0,calc(100vh + 60px),0)}}
+@keyframes ssway{from{transform:translate3d(calc(var(--a) * -1),0,0)}to{transform:translate3d(var(--a),0,0)}}
+@keyframes sspin{to{transform:rotate(360deg)}}
+body.isB #snowd{display:none}
 main#noel,#bday{position:relative;z-index:1}
 body.isB #snowc{display:none}
 </style>
@@ -436,7 +444,15 @@ let skip=0;function draw(t){if(!RM)requestAnimationFrame(draw);if(document.hidde
   if(f.y>H+20){Object.assign(f,mk(false))}if(f.y<-30)f.y=H+10;if(f.x<-20)f.x=W+10;if(f.x>W+20)f.x=-10}
   if(!RM)f.r+=f.vr*dt;cx.globalAlpha=f.o;const co=Math.cos(f.r),si=Math.sin(f.r);cx.setTransform(D*co,D*si,-D*si,D*co,f.x*D,f.y*D);cx.drawImage(f.sp.c,-f.sp.sz/2,-f.sp.sz/2)}
  cx.setTransform(D,0,0,D,0,0)}
-size();addEventListener('resize',size);requestAnimationFrame(draw);
+if(COARSE&&!RM){cv.style.display='none';
+ const box=document.createElement('div');box.id='snowd';box.setAttribute('aria-hidden','true');cv.parentNode.insertBefore(box,cv);
+ const urls=sprites.map(x=>x.c.toDataURL());
+ const n=Math.round(Math.max(18,Math.min(32,innerWidth*innerHeight/9000)));let h='';
+ for(let i=0;i<n;i++){const d=Math.random(),k=Math.min(4,Math.floor(Math.pow(d,1.25)*5)),sp=sprites[k];
+  const fall=14-k*1.6+Math.random()*6,sway=3+Math.random()*3,amp=8+Math.random()*22,spin=8+Math.random()*14;
+  h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;animation-duration:'+fall.toFixed(1)+'s;animation-delay:-'+(Math.random()*fall).toFixed(1)+'s"><b style="--a:'+amp.toFixed(0)+'px;animation-duration:'+sway.toFixed(1)+'s;animation-delay:-'+(Math.random()*sway).toFixed(1)+'s"><img src="'+urls[k]+'" width="'+sp.sz+'" height="'+sp.sz+'" style="opacity:'+(.6+Math.random()*.35-k*.05).toFixed(2)+';animation-duration:'+spin.toFixed(1)+'s;animation-direction:'+(i%2?'normal':'reverse')+'" alt=""></b></i>'}
+ box.innerHTML=h;
+}else{size();addEventListener('resize',size);requestAnimationFrame(draw)}
 }
 </script>
 <style>
