@@ -77,8 +77,9 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .seg button{border:0;background:none;padding:7px 14px;border-radius:8px;font-size:14px;font-weight:500;color:var(--ink2);min-height:34px}
 .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .seg .tb{text-decoration:line-through;text-decoration-thickness:1px}
+@media(max-width:420px){.nav{gap:4px;padding-inline:12px}.seg button{padding:7px 10px}.ntg{width:34px!important}.who{font-size:13px}}
 .seg .tb.on{text-decoration:none}
-.who{border:0;background:none;font-size:14px;font-weight:500;color:var(--ink);padding:8px 0;max-width:30vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who{border:0;background:none;font-size:14px;font-weight:500;color:var(--ink);padding:8px 0;max-width:34vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .who em{font-style:normal;color:var(--red)}
 </style>
 <nav class="nav" aria-label="Navigation">
@@ -321,11 +322,12 @@ body.isB .who{color:#f2f0ea}
 .foot h3{overflow:hidden;padding-bottom:.05em}
 .foot .ch{transform:translateY(105%);transition:transform 1s cubic-bezier(.16,1,.3,1) calc(var(--i)*30ms),color .3s}
 .foot.seen .ch{transform:none}
-.dg{display:inline-block;position:relative;height:1.1em;line-height:1.1em;overflow:hidden;clip-path:inset(0);vertical-align:top}
-.dg>span{display:block;height:1.1em;line-height:1.1em}
-.dg>.rl{position:absolute;left:0;top:0;width:100%;height:2.2em;display:block!important;animation:roll .6s cubic-bezier(.16,1,.3,1) both}
-.rl>span{display:block;height:1.1em;line-height:1.1em}
-@keyframes roll{to{transform:translateY(-1.1em)}}
+.dg{display:inline-block;position:relative;height:1em;line-height:1em;overflow:hidden;vertical-align:top}
+.dg>span{display:block;height:1em;line-height:1em}
+.dg>.o{position:absolute;left:0;top:0;width:100%;animation:dgOut .38s cubic-bezier(.4,0,.2,1) forwards}
+.dg>.n{animation:dgIn .38s cubic-bezier(.16,1,.3,1) both}
+@keyframes dgOut{to{transform:translateY(-40%);opacity:0}}
+@keyframes dgIn{from{transform:translateY(40%);opacity:0}}
 .cd b,.bcd b{line-height:1!important}
 .nav{transition:transform .5s cubic-bezier(.16,1,.3,1),background .3s}
 .nav.hide{transform:translateY(-100%)}
@@ -506,8 +508,8 @@ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){foot.classL
 function setNum(el,str){if(el._v===str)return;const old=el._v;el._v=str;el.setAttribute('aria-label',String(+str));
  if(old==null||old.length!==str.length||RM||document.hidden||!el.offsetParent){el.innerHTML=[...str].map(c=>'<span class="dg" aria-hidden="true"><span>'+c+'</span></span>').join('');return}
  [...str].forEach((c,i)=>{if(c===old[i])return;const d=el.children[i];if(!d)return;
-  d.innerHTML='<span style="visibility:hidden">'+c+'</span><span class="rl"><span>'+old[i]+'</span><span>'+c+'</span></span>';
-  const r=d.querySelector('.rl');r.addEventListener('animationend',()=>{if(d.querySelector('.rl')===r)d.innerHTML='<span>'+c+'</span>'},{once:true})})}
+  d.innerHTML='<span class="n">'+c+'</span><span class="o">'+old[i]+'</span>';
+  const o=d.querySelector('.o');o.addEventListener('animationend',()=>{if(o.parentNode)o.remove()},{once:true})})}
 
 function scramble(el,dur=520){if(RM||!el)return;const fin=el._fin||(el._fin=el.textContent),cs='0123456789#%&*+/<>';const s=performance.now();
  (function f(t){const k=Math.min(1,(t-s)/dur);el.textContent=[...fin].map((c,i)=>c===' '||i<fin.length*k?c:cs[Math.random()*cs.length|0]).join('');if(k<1)requestAnimationFrame(f)})(s)}
